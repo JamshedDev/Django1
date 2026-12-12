@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<center>
+    <h1>Appointment Page</h1>
+    
+</center>
+<table border="2">
+    <thead>
+        <th>Doctor</th>
+        <th>Patient</th>
+        <th>Date</th>
+    </thead>
+    {% for i in all %}
+    <tbody>
+        <tr>
+            <td>{{i.doctor}}</td>
+            <td>{{i.patient}}</td>
+            <td>{{i.date}}</td>
+        </tr>
+    </tbody>
+
+    {% empty %}
+    <p>No appointment Yet</p>
+
+    {% endfor %}
+</table>
+
+
+{% endblock %}

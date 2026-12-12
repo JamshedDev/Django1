@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div>
+    <center>
+        <h1>👨‍⚕️ Doctor Page</h1>
+        <div class="searchfield">
+            <form action="" method="get" class="doctorform">
+                <input type="text" name="q" placeholder="Search Doctor">
+                <button>Search</button>
+            </form>
+        </div>
+    </center>
+
+    {% if all %}
+    <table border="2">
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Appointments</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in all %}
+            <tr>
+                <td>{{ i.name }}</td>
+
+                <td>
+                    <a href="{% url 'doc_appointment' i.id %}" >
+                        View Appointment
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+    <p>No Doctor Available</p>
+    {% endif %}
+</div>
+
+{% endblock %}
